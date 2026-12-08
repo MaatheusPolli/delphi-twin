@@ -1,4 +1,4 @@
-name: Delphi
+﻿name: Delphi
 
 # NOTA (constraint verificada na pratica durante o desenvolvimento deste
 # projeto): o Delphi 12 Community Edition BLOQUEIA compilacao via linha de
@@ -40,7 +40,7 @@ jobs:
   fpc-run-spec:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Instalar Free Pascal Compiler
         run: choco install --no-progress -y freepascal
