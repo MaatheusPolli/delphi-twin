@@ -1,5 +1,7 @@
 # Delphi Twin
 
+![18 cases, 0 divergences](https://img.shields.io/badge/Delphi%20%C3%97%20TypeScript-18%20cases%2C%200%20divergences-2ea44f)
+
 Migração de um motor de cálculo tributário (ICMS, ICMS-ST, IPI, PIS/COFINS,
 DIFAL) de **Delphi** para **TypeScript**, com a mesma suíte de testes
 provando — caso a caso — que as duas implementações calculam exatamente o
@@ -200,7 +202,7 @@ Requer **Node.js ≥ 22.12** (declarado em `typescript/package.json` →
 ```bash
 cd typescript
 npm ci
-npm test              # suite Vitest completa (39 testes), incluindo spec.test.ts
+npm test              # suite Vitest completa (62 testes), incluindo spec.test.ts
 npm run typecheck     # tsc --noEmit, modo strict
 npm run lint          # ESLint
 npm run run-spec      # calcula todos os casos e grava results/ts/*.json
