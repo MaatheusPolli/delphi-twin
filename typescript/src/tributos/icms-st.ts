@@ -2,6 +2,7 @@ import { Decimal } from '../domain/decimal.js';
 import { aplicarPercentual, d, roundHalfEven2 } from '../domain/decimal.js';
 import type { OperacaoFiscal, ResultadoIcmsSt } from '../domain/types.js';
 import { operacaoInterna } from '../domain/types.js';
+import { aliquotaDaOperacao } from './aliquotas-interestaduais.js';
 
 /**
  * Calculo do ICMS-ST (Substituicao Tributaria).
@@ -37,7 +38,7 @@ function calcularMvaAplicada(operacao: OperacaoFiscal): Decimal {
     return mvaOriginal;
   }
 
-  const aliqInter = operacao.item.icms.aliquotaInterestadual;
+  const aliqInter = aliquotaDaOperacao(operacao);
   const aliqIntra = operacao.item.icms.aliquotaInterna;
 
   // AliqIntra >= 100% zeraria (ou inverteria o sinal de) o denominador da

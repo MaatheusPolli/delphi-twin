@@ -37,7 +37,8 @@ function CalcularIcmsDesonerado(const ATributo: TTributoBase): Currency;
 implementation
 
 uses
-  Tributos.Decimal;
+  Tributos.Decimal,
+  Tributos.AliquotasInterestaduais;
 
 function TCalculadoraIcms.Calcular(const AOperacao: TOperacaoFiscal; const AValorIpiParaBase: Currency): TTributoBase;
 var
@@ -57,8 +58,10 @@ begin
 
   if AOperacao.OperacaoInterna then
     Aliquota := Item.Icms.AliquotaInterna
+  else if Item.Icms.TemAliquotaInterestadual then
+    Aliquota := Item.Icms.AliquotaInterestadual
   else
-    Aliquota := Item.Icms.AliquotaInterestadual;
+    Aliquota := AliquotaInterestadual(AOperacao.UfOrigem, AOperacao.UfDestino, Item.Icms.Importado);
 
   Result.Bc := RoundHalfEven2(BaseComReducao);
   Result.Aliquota := Aliquota;

@@ -35,11 +35,12 @@
         "icms": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["cst", "aliquotaInterna", "aliquotaInterestadual"],
+          "required": ["cst", "aliquotaInterna"],
           "properties": {
             "cst": { "type": "string" },
             "aliquotaInterna": { "$ref": "#/definitions/decimal" },
             "aliquotaInterestadual": { "$ref": "#/definitions/decimal" },
+            "importado": { "type": "boolean", "description": "Quando aliquotaInterestadual for omitida, aplica a aliquota de 4% para mercadoria importada ou com conteudo importado acima de 40%." },
             "reducaoBC": { "$ref": "#/definitions/decimal" },
             "mva": { "$ref": "#/definitions/decimal" },
             "reducaoBCST": { "$ref": "#/definitions/decimal" },

@@ -2,6 +2,7 @@ import { Decimal } from '../domain/decimal.js';
 import { aplicarPercentual, d, roundHalfEven2 } from '../domain/decimal.js';
 import type { ItemIcms, OperacaoFiscal, TributoBase } from '../domain/types.js';
 import { operacaoInterna } from '../domain/types.js';
+import { aliquotaDaOperacao } from './aliquotas-interestaduais.js';
 
 /**
  * Calculo do ICMS proprio (destaque na nota).
@@ -31,7 +32,7 @@ export function calcularIcms(operacao: OperacaoFiscal, valorIpiParaBase: Decimal
     ? aplicarPercentual(baseBruta, d(100).minus(item.icms.reducaoBC))
     : baseBruta;
 
-  const aliquota = operacaoInterna(operacao) ? item.icms.aliquotaInterna : item.icms.aliquotaInterestadual;
+  const aliquota = operacaoInterna(operacao) ? item.icms.aliquotaInterna : aliquotaDaOperacao(operacao);
 
   const bc = roundHalfEven2(baseComReducao);
   const valor = icmsProprioDestacado(item.icms) ? roundHalfEven2(aplicarPercentual(bc, aliquota)) : d(0);

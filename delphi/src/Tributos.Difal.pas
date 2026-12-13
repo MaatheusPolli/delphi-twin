@@ -42,7 +42,8 @@ type
 implementation
 
 uses
-  Tributos.Decimal;
+  Tributos.Decimal,
+  Tributos.AliquotasInterestaduais;
 
 function TCalculadoraDifal.Aplicavel(const AOperacao: TOperacaoFiscal): Boolean;
 begin
@@ -53,7 +54,11 @@ function TCalculadoraDifal.Calcular(const AOperacao: TOperacaoFiscal; const ABas
 var
   DiferencaAliquota: Currency;
 begin
-  DiferencaAliquota := AOperacao.Item.Icms.AliquotaInterna - AOperacao.Item.Icms.AliquotaInterestadual;
+  if AOperacao.Item.Icms.TemAliquotaInterestadual then
+    DiferencaAliquota := AOperacao.Item.Icms.AliquotaInterna - AOperacao.Item.Icms.AliquotaInterestadual
+  else
+    DiferencaAliquota := AOperacao.Item.Icms.AliquotaInterna -
+      AliquotaInterestadual(AOperacao.UfOrigem, AOperacao.UfDestino, AOperacao.Item.Icms.Importado);
 
   Result.ValorDestino := RoundHalfEven2(AplicarPercentual(ABaseDifal, DiferencaAliquota));
   Result.ValorOrigem := 0;

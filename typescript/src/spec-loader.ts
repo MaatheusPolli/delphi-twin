@@ -43,7 +43,8 @@ function parseItemIcms(json: any): ItemIcms {
   return {
     cst: json.cst,
     aliquotaInterna: d(json.aliquotaInterna),
-    aliquotaInterestadual: d(json.aliquotaInterestadual),
+    ...(json.aliquotaInterestadual !== undefined ? { aliquotaInterestadual: d(json.aliquotaInterestadual) } : {}),
+    ...(json.importado !== undefined ? { importado: json.importado as boolean } : {}),
     ...(json.reducaoBC !== undefined ? { reducaoBC: d(json.reducaoBC) } : {}),
     ...(json.mva !== undefined ? { mva: d(json.mva) } : {}),
     ...(json.reducaoBCST !== undefined ? { reducaoBCST: d(json.reducaoBCST) } : {}),

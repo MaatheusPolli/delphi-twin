@@ -42,7 +42,10 @@ export interface ItemIpi {
 export interface ItemIcms {
   readonly cst: string;
   readonly aliquotaInterna: Decimal;
-  readonly aliquotaInterestadual: Decimal;
+  /** Sobrescreve a tabela legal; omita para derivar pela UF e origem da mercadoria. */
+  readonly aliquotaInterestadual?: Decimal;
+  /** Mercadoria importada ou com conteudo de importacao acima de 40%. */
+  readonly importado?: boolean;
   readonly reducaoBC?: Decimal;
   readonly mva?: Decimal;
   readonly reducaoBCST?: Decimal;

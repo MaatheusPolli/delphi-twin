@@ -32,6 +32,8 @@ type
     Cst: string;
     AliquotaInterna: Currency;
     AliquotaInterestadual: Currency;
+    TemAliquotaInterestadual: Boolean;
+    Importado: Boolean;
     ReducaoBC: Currency;
     TemReducaoBC: Boolean;
     Mva: Currency;

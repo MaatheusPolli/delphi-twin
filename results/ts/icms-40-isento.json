@@ -1,0 +1,23 @@
+{
+  "icms": {
+    "bc": "1000.00",
+    "aliquota": "0",
+    "valor": "0.00"
+  },
+  "ipi": {
+    "bc": "1000.00",
+    "aliquota": "0",
+    "valor": "0.00"
+  },
+  "pis": {
+    "bc": "1000.00",
+    "aliquota": "0.65",
+    "valor": "6.50"
+  },
+  "cofins": {
+    "bc": "1000.00",
+    "aliquota": "3",
+    "valor": "30.00"
+  },
+  "totalTributos": "36.50"
+}

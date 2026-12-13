@@ -1,0 +1,29 @@
+{
+  "icms": {
+    "bc": "666.70",
+    "aliquota": "18",
+    "valor": "120.01"
+  },
+  "ipi": {
+    "bc": "1000.00",
+    "aliquota": "0",
+    "valor": "0.00"
+  },
+  "pis": {
+    "bc": "1000.00",
+    "aliquota": "0.65",
+    "valor": "6.50"
+  },
+  "cofins": {
+    "bc": "1000.00",
+    "aliquota": "3",
+    "valor": "30.00"
+  },
+  "totalTributos": "288.50",
+  "icmsSt": {
+    "bc": "1400.00",
+    "aliquota": "18",
+    "valor": "131.99",
+    "mvaAplicada": "40"
+  }
+}

@@ -34,6 +34,7 @@ begin
   Result.Item.Icms.Cst := '00';
   Result.Item.Icms.AliquotaInterna := 18;
   Result.Item.Icms.AliquotaInterestadual := 18;
+  Result.Item.Icms.TemAliquotaInterestadual := True;
 
   Result.Item.PisCofins.Regime := rpcCumulativo;
   Result.Item.PisCofins.CstPis := '01';

@@ -26,6 +26,7 @@ uses
   Tributos.PisCofins in '..\..\src\Tributos.PisCofins.pas',
   Tributos.Difal in '..\..\src\Tributos.Difal.pas',
   Tributos.Fcp in '..\..\src\Tributos.Fcp.pas',
+  Tributos.AliquotasInterestaduais in '..\..\src\Tributos.AliquotasInterestaduais.pas',
   Tributos.Motor in '..\..\src\Tributos.Motor.pas';
 
 var
@@ -50,6 +51,7 @@ begin
   Result.Item.Icms.Cst := '00';
   Result.Item.Icms.AliquotaInterna := 18;
   Result.Item.Icms.AliquotaInterestadual := 18;
+  Result.Item.Icms.TemAliquotaInterestadual := True;
   Result.Item.PisCofins.Regime := rpcCumulativo;
   Result.Item.PisCofins.CstPis := '01';
   Result.Item.PisCofins.CstCofins := '01';
@@ -577,6 +579,23 @@ begin
   end;
 end;
 
+procedure TesteTabelaAliquotasInterestaduais;
+var
+  Op: TOperacaoFiscal;
+  Motor: IMotorTributario;
+  R: TResultadoTributos;
+begin
+  Checar('aliquota-interestadual-tabela', 'SP->BA', 7, AliquotaInterestadual('SP', 'BA', False));
+  Checar('aliquota-interestadual-tabela', 'SP->RJ importado', 4, AliquotaInterestadual('SP', 'RJ', True));
+
+  Op := OperacaoBase;
+  Op.UfDestino := 'BA';
+  Op.Item.Icms.TemAliquotaInterestadual := False;
+  Motor := TMotorTributario.CreatePadrao;
+  R := Motor.Calcular(Op);
+  Checar('aliquota-interestadual-motor', 'ICMS deriva tabela', 7, R.Icms.Aliquota);
+end;
+
 begin
   TotalOK := 0;
   TotalFalha := 0;
@@ -611,6 +630,7 @@ begin
   TesteIcms40Isento;
   TesteBaseFreteSeguroDesconto;
   TesteAliquotaInternaCemPorCentoLancaExcecao;
+  TesteTabelaAliquotasInterestaduais;
 
   Writeln;
   Writeln(Format('%d verificacoes OK, %d falha(s).', [TotalOK, TotalFalha]));

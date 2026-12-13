@@ -76,7 +76,9 @@ function CarregarItemIcms(const AObjeto: TJSONObject): TItemIcms;
 begin
   Result.Cst := AObjeto.GetValue<string>('cst');
   Result.AliquotaInterna := StrDecimalParaCurrency(AObjeto, 'aliquotaInterna');
-  Result.AliquotaInterestadual := StrDecimalParaCurrency(AObjeto, 'aliquotaInterestadual');
+  Result.AliquotaInterestadual := StrDecimalOpcionalParaCurrency(
+    AObjeto, 'aliquotaInterestadual', Result.TemAliquotaInterestadual);
+  Result.Importado := AObjeto.GetValue<Boolean>('importado', False);
   Result.ReducaoBC := StrDecimalOpcionalParaCurrency(AObjeto, 'reducaoBC', Result.TemReducaoBC);
   Result.Mva := StrDecimalOpcionalParaCurrency(AObjeto, 'mva', Result.TemMva);
   Result.ReducaoBCST := StrDecimalOpcionalParaCurrency(AObjeto, 'reducaoBCST', Result.TemReducaoBCST);

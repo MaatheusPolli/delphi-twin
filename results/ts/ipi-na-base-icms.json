@@ -1,0 +1,28 @@
+{
+  "icms": {
+    "bc": "1100.00",
+    "aliquota": "12",
+    "valor": "132.00"
+  },
+  "ipi": {
+    "bc": "1000.00",
+    "aliquota": "10",
+    "valor": "100.00"
+  },
+  "pis": {
+    "bc": "1000.00",
+    "aliquota": "0.65",
+    "valor": "6.50"
+  },
+  "cofins": {
+    "bc": "1000.00",
+    "aliquota": "3",
+    "valor": "30.00"
+  },
+  "totalTributos": "356.50",
+  "difal": {
+    "valorOrigem": "0.00",
+    "valorDestino": "88.00",
+    "fcp": "0.00"
+  }
+}

@@ -44,7 +44,8 @@ implementation
 
 uses
   SysUtils,
-  Tributos.Decimal;
+  Tributos.Decimal,
+  Tributos.AliquotasInterestaduais;
 
 function TCalculadoraIcmsST.CalcularMvaAplicada(const AOperacao: TOperacaoFiscal): Currency;
 var
@@ -55,7 +56,10 @@ begin
   if AOperacao.OperacaoInterna then
     Exit(MvaOriginal);
 
-  AliqInter := AOperacao.Item.Icms.AliquotaInterestadual;
+  if AOperacao.Item.Icms.TemAliquotaInterestadual then
+    AliqInter := AOperacao.Item.Icms.AliquotaInterestadual
+  else
+    AliqInter := AliquotaInterestadual(AOperacao.UfOrigem, AOperacao.UfDestino, AOperacao.Item.Icms.Importado);
   AliqIntra := AOperacao.Item.Icms.AliquotaInterna;
 
   { AliqIntra >= 100% zeraria (ou inverteria o sinal de) o denominador da

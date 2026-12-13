@@ -2,6 +2,7 @@ import { Decimal } from '../domain/decimal.js';
 import { aplicarPercentual, d, roundHalfEven2 } from '../domain/decimal.js';
 import type { OperacaoFiscal, ResultadoDifal } from '../domain/types.js';
 import { operacaoInterna } from '../domain/types.js';
+import { aliquotaDaOperacao } from './aliquotas-interestaduais.js';
 
 /**
  * Calculo do DIFAL (diferencial de aliquota) para operacao interestadual
@@ -27,7 +28,7 @@ export function difalAplicavel(operacao: OperacaoFiscal): boolean {
 }
 
 export function calcularDifal(operacao: OperacaoFiscal, baseDifal: Decimal): ResultadoDifal {
-  const diferencaAliquota = operacao.item.icms.aliquotaInterna.minus(operacao.item.icms.aliquotaInterestadual);
+  const diferencaAliquota = operacao.item.icms.aliquotaInterna.minus(aliquotaDaOperacao(operacao));
 
   const valorDestino = roundHalfEven2(aplicarPercentual(baseDifal, diferencaAliquota));
   const valorOrigem = d(0);
