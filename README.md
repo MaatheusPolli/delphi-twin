@@ -1,5 +1,6 @@
 # Delphi Twin
 
+
 ![18 cases, 0 divergences](https://img.shields.io/badge/Delphi%20%C3%97%20TypeScript-18%20cases%2C%200%20divergences-2ea44f)
 
 Migração de um motor de cálculo tributário (ICMS, ICMS-ST, IPI, PIS/COFINS,
@@ -252,6 +253,14 @@ npm run compare                # compara results/delphi/*.json x results/ts/*.js
                                 # e gera report/comparison.md
 ```
 
+## Paridade da tabela de alíquotas
+
+Com Free Pascal 3.2+ instalado, compile o runner em `delphi/tests/fpc-runner/RunAliquotasFPC.dpr`
+incluindo `delphi/src` no caminho de units. Defina `DELPHI_ALIQUOTAS_EXE` com o caminho
+absoluto do executável gerado e execute `npm run test:ts`. O teste compara as 1.404
+combinações de UF origem, UF destino e indicador de importação com a implementação
+TypeScript. Sem essa variável, o teste de paridade é pulado; os demais testes seguem
+independentes de Free Pascal.
 ## 7. Qualidade, testes e segurança
 
 Este projeto passou por uma revisão dedicada de correção e segurança, com os

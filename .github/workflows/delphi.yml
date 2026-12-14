@@ -49,9 +49,14 @@ jobs:
         shell: pwsh
         working-directory: delphi/tests/fpc-runner
         run: |
-          $fpc = Get-ChildItem "C:\FPC" -Recurse -Filter fpc.exe | Select-Object -First 1
+          $fpc = (Get-Command fpc.exe -ErrorAction SilentlyContinue).Source
+          if (-not $fpc) {
+            $fpc = Get-ChildItem 'C:\FPC\*\bin\i386-win32\fpc.exe' -File -ErrorAction SilentlyContinue |
+              Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $fpc) { throw 'Free Pascal nao encontrado no PATH nem em C:\FPC' }
           New-Item -ItemType Directory -Force -Path out | Out-Null
-          & $fpc.FullName -Mdelphi -Sc -FEout -FUout RunSpecFPC.dpr
+          & $fpc -Mdelphi -Sc -FEout -FUout RunSpecFPC.dpr
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Rodar os 11 casos da spec (inclui prova do ROUND_HALF_EVEN)
